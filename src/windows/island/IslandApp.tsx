@@ -39,6 +39,7 @@ import { useIslandNavigation } from "./useIslandNavigation";
 import "./IslandApp.css";
 // Notch theme sits on top of everything above.
 import "../../styles/notch.css";
+import "../../styles/notch-extra.css";
 
 export function IslandApp() {
   const t = useTranslation();

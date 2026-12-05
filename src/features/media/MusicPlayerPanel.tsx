@@ -7,6 +7,7 @@ import { MediaWaveform } from "./MediaWaveform";
 import type { KnownMediaSource } from "./storage";
 import type { LyricsSnapshot } from "./useLyrics";
 import "./MusicPlayerPanel.css";
+import "./MusicPlayerPanel.extra.css";
 
 function formatTime(ms: number) {
   if (!Number.isFinite(ms) || ms <= 0) {

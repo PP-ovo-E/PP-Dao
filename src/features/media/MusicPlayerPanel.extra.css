@@ -1,0 +1,176 @@
+/* ---------- Sapphire-style music page ---------- */
+
+.music-page__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.music-page__title {
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.music-page__title h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.music-page__source {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.32);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-page__actions {
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.music-player__main {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.music-player__main .music-player__artwork {
+  width: 116px;
+  height: 116px;
+}
+
+.music-player__side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.music-player__side .music-player__meta {
+  text-align: left;
+  gap: 2px;
+}
+
+.music-player__side .music-player__track {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.music-player__side .music-player__artist {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.music-player__progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.music-player__time {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.36);
+  font-variant-numeric: tabular-nums;
+  flex: 0 0 auto;
+}
+
+.music-player__bar {
+  flex: 1 1 auto;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.music-player__bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #ffffff;
+  transition: width 400ms linear;
+}
+
+.music-player__side .music-player__controls {
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.music-player__side .music-control-button {
+  width: 32px;
+  height: 32px;
+}
+
+.music-player__side .music-control-button--primary {
+  width: 38px;
+  height: 38px;
+}
+
+.music-player__side .media-waveform {
+  height: 34px;
+  flex-basis: 34px;
+}
+
+.music-player__lyrics-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.music-player__lyrics-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.music-player__lyrics-head .music-player__controls {
+  margin-left: auto;
+  gap: 8px;
+}
+
+.music-player__sources {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+/* Seekable progress bar */
+.music-player__bar--seek {
+  cursor: pointer;
+  touch-action: none;
+  padding: 6px 0;
+  background-clip: content-box;
+  box-sizing: content-box;
+}
+
+.music-player__bar--seek span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.music-player__bar--seek:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.music-player__bar--disabled {
+  cursor: default;
+  opacity: 0.45;
+}
