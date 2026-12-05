@@ -1,0 +1,38 @@
+.volume-card__value {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.volume-card__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.volume-card__row--dragging,
+.volume-card__row:hover {
+  color: #ffffff;
+}
+
+.volume-card__track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.volume-card__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7fe3ff, #b6f0ff);
+  transition: width 90ms linear;
+}

@@ -1,0 +1,425 @@
+.todo-item {
+  min-height: max(38px, calc(var(--todo-title-min-height, 19px) + 16px));
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto 28px;
+  align-items: start;
+  gap: var(--space-md);
+  padding: 7px 8px;
+  background: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(31, 27, 22, 0.1);
+  border-radius: var(--radius-md);
+  transition:
+    background 140ms ease,
+    border-color 140ms ease,
+    transform 140ms ease;
+}
+
+.todo-item--active {
+  background: rgba(168, 216, 234, 0.42);
+  border-color: rgba(64, 125, 147, 0.28);
+}
+
+.todo-item--reorderable {
+  grid-template-columns: 22px minmax(0, 1fr) auto 28px 24px;
+}
+
+.todo-item--dragging {
+  opacity: 0.5;
+  transform: scale(0.985);
+}
+
+.todo-item--drag-over {
+  border-color: rgba(116, 83, 214, 0.5);
+  box-shadow: inset 3px 0 0 rgba(116, 83, 214, 0.58);
+}
+
+.todo-item--readonly {
+  grid-template-columns: 22px minmax(0, 1fr);
+}
+
+.todo-check {
+  width: 22px;
+  height: 22px;
+  align-self: start;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  color: var(--color-white);
+  background: rgba(255, 255, 255, 0.78);
+  border: 2px solid rgba(31, 27, 22, 0.3);
+  border-radius: var(--radius-sm);
+  outline: none;
+  cursor: pointer;
+}
+
+.todo-check[aria-pressed="true"] {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.todo-check:disabled {
+  cursor: default;
+}
+
+.todo-check:focus-visible,
+.todo-start:focus-visible,
+.todo-delete:focus-visible,
+.todo-drag-handle:focus-visible,
+.todo-title--editable:focus-visible,
+.todo-title-input:focus-visible {
+  outline: 2px solid rgba(116, 83, 214, 0.58);
+  outline-offset: 2px;
+}
+
+.todo-title {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  overflow: visible;
+  color: var(--color-ink);
+  text-align: left;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-family:
+    "Aptos",
+    "Avenir Next",
+    "Segoe UI Variable",
+    "Segoe UI",
+    sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.todo-title--editable {
+  cursor: text;
+}
+
+.todo-title-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 27px;
+  padding: 2px 7px;
+  color: var(--color-ink);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(64, 125, 147, 0.32);
+  border-radius: var(--radius-sm);
+  outline: none;
+  font-family:
+    "Aptos",
+    "Avenir Next",
+    "Segoe UI Variable",
+    "Segoe UI",
+    sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.todo-start {
+  min-width: 70px;
+  height: 27px;
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 10px;
+  color: var(--color-white);
+  background: var(--color-ink);
+  border: 0;
+  border-radius: var(--radius-pill);
+  outline: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  transition:
+    background 140ms ease,
+    opacity 140ms ease,
+    transform 140ms ease;
+}
+
+.todo-start:hover {
+  background: #4a3d2b;
+}
+
+.todo-start--active {
+  background: #c74444;
+}
+
+.todo-start--active:hover {
+  background: #a83232;
+}
+
+.todo-start:active {
+  transform: translateY(1px);
+}
+
+.todo-start:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.todo-delete {
+  width: 28px;
+  height: 27px;
+  align-self: start;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  color: rgba(31, 27, 22, 0.54);
+  background: rgba(31, 27, 22, 0.06);
+  border: 0;
+  border-radius: var(--radius-pill);
+  outline: none;
+  cursor: pointer;
+  transition:
+    color 140ms ease,
+    background 140ms ease,
+    transform 140ms ease;
+}
+
+.todo-delete:hover {
+  color: #7d2335;
+  background: rgba(192, 80, 101, 0.14);
+}
+
+.todo-delete:active {
+  transform: translateY(1px);
+}
+
+.todo-drag-handle {
+  width: 24px;
+  height: 27px;
+  align-self: start;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  color: rgba(31, 27, 22, 0.42);
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  outline: none;
+  cursor: grab;
+  touch-action: none;
+  transition:
+    color 140ms ease,
+    background 140ms ease,
+    transform 140ms ease;
+}
+
+.todo-drag-handle:hover {
+  color: rgba(31, 27, 22, 0.78);
+  background: rgba(31, 27, 22, 0.07);
+}
+
+.todo-drag-handle:active {
+  cursor: grabbing;
+  transform: translateY(1px);
+}
+
+.todo-drag-handle:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+/* Simplified row actions: complete / edit / delete only. */
+.todo-start {
+  display: none !important;
+}
+
+/* Only the checkbox stays visible; swipe left to delete. */
+.todo-item:hover {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18), 0 6px 18px rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.045) !important;
+}
+
+.todo-delete,
+.todo-drag-handle,
+.todo-start {
+  display: none !important;
+}
+
+.todo-add-shortcut {
+  align-self: flex-end;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+
+.todo-add-shortcut:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Swipe reveals a small × at the end of the row. */
+.todo-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.todo-delete {
+  display: grid !important;
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 46px;
+  place-items: center;
+  border: 0;
+  background: rgba(248, 113, 113, 0.2);
+  color: #fecaca;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.todo-item--swiped .todo-delete {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.todo-notebook__title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.todo-add-shortcut {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+
+.todo-add-shortcut:not(.todo-add-shortcut--head) {
+  display: none !important;
+}
+
+.todo-add-shortcut:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* Swipe reveals a full-height red delete area, like the message list. */
+.todo-item {
+  padding-right: 0;
+  transition: padding-right 140ms ease, background 140ms ease;
+}
+
+.todo-item--swiped {
+  padding-right: 52px;
+  background: rgba(248, 113, 113, 0.16) !important;
+}
+
+.todo-delete {
+  display: grid !important;
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 52px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #fecaca;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease;
+}
+
+.todo-item--swiped .todo-delete {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Hovered row is clearly distinct from idle rows. */
+.todo-item {
+  border-radius: 10px;
+}
+
+.todo-item:hover {
+  background: rgba(255, 255, 255, 0.085) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+/* Swapped hover colours: idle rows are the brighter ones. */
+.todo-item {
+  background: rgba(255, 255, 255, 0.085);
+}
+
+.todo-item:hover {
+  background: rgba(255, 255, 255, 0.02) !important;
+  box-shadow: none;
+}
+
+/* The delete button sits in its own space beside the row, not on top of it. */
+.todo-item--swiped {
+  padding-right: 0 !important;
+  margin-right: 58px;
+  background: rgba(255, 255, 255, 0.086) !important;
+}
+
+.todo-delete {
+  right: -58px !important;
+  width: 52px !important;
+  border-radius: 10px !important;
+  background: rgba(248, 113, 113, 0.22) !important;
+  border: 1px solid rgba(248, 113, 113, 0.35) !important;
+}
+
+.todo-item--swiped .todo-delete {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* Swipe the row aside and show a plain × in the freed space. */
+.todo-delete {
+  right: -58px !important;
+  width: 52px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: #ff9d9d !important;
+}
+
+.todo-delete:hover {
+  background: rgba(248, 113, 113, 0.22) !important;
+  color: #ffffff !important;
+}
+
+.todo-delete__x {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* The × sits just outside the row, so it must not be clipped. */
+.todo-item,
+.todo-item--swiped {
+  overflow: visible !important;
+}
+
+.todo-delete {
+  z-index: 4 !important;
+  right: -56px !important;
+}

@@ -1,0 +1,137 @@
+.home-card--quota {
+  container-type: inline-size;
+}
+
+.quota-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 96px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.quota-list::-webkit-scrollbar {
+  width: 0;
+}
+
+.quota-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.quota-row__name {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.quota-row__value {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.quota-row__value--error {
+  color: #f87171;
+}
+
+.quota-empty {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.quota-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.quota-editor::-webkit-scrollbar {
+  width: 0;
+}
+
+.quota-editor__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.quota-editor__row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.quota-input {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 6px;
+  font-size: 10.5px;
+  color: #f2f5f8;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 7px;
+  outline: none;
+}
+
+.quota-input::placeholder {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.quota-input:focus {
+  border-color: rgba(127, 227, 255, 0.45);
+}
+
+.quota-input--name {
+  font-weight: 700;
+}
+
+.quota-input--narrow {
+  width: 70px;
+  flex: 0 0 auto;
+}
+
+.quota-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.quota-preset {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.quota-preset:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}

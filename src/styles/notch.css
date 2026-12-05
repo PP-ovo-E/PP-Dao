@@ -1,0 +1,598 @@
+/* PP-Dao notch theme: near-black slab, circular controls, soft card surfaces.
+   Imported last so it refines the component stylesheets without editing each one. */
+
+:root {
+  --color-page-text: #f4f6f8;
+  --color-text: #f4f6f8;
+  --color-text-strong: rgba(244, 246, 248, 0.92);
+  --color-text-muted: rgba(244, 246, 248, 0.58);
+  --color-accent: #7fe3ff;
+  --color-surface-black: #050607;
+}
+
+/* ---------- shell ---------- */
+
+.island:not(.island--appearance-liquidGlass) {
+  background: var(--color-surface-black) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.055),
+    inset 0 -30px 48px rgba(0, 0, 0, 0.45),
+    0 22px 48px rgba(0, 0, 0, 0.55) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+
+/* Liquid glass: the pointer highlight lives inside the glass background itself,
+   so there is no separate overlay ring — light and surface stay one material. */
+.island--appearance-liquidGlass {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.03) 34%, transparent 62%),
+    linear-gradient(120deg, rgba(255, 255, 255, 0.07), transparent 46%),
+    linear-gradient(200deg, transparent 55%, rgba(8, 12, 18, 0.22)),
+    linear-gradient(165deg, rgba(8, 12, 18, 0.16), rgba(8, 12, 18, 0.32)),
+    var(--glass-tint-color) !important;
+  /* Keep glyphs fully opaque: the slider already thins the tint layer. */
+  opacity: 1 !important;
+  backdrop-filter: blur(calc(var(--glass-panel-blur) * 1.45)) saturate(1.9) !important;
+  -webkit-backdrop-filter: blur(calc(var(--glass-panel-blur) * 1.45)) saturate(1.9) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 14px 28px -18px rgba(255, 255, 255, 0.35),
+    inset 0 -26px 40px -24px rgba(0, 0, 0, 0.45),
+    0 22px 48px rgba(0, 0, 0, 0.42) !important;
+}
+
+/* The upstream layered glass overlays are what made the light look separate. */
+.island__glass,
+.island__glass::before,
+.island__glass::after,
+.island__glass-refraction,
+.island__glass-highlight {
+  display: none !important;
+}
+
+.island--collapsed {
+  border-radius: 19px !important;
+}
+
+.island--expanded {
+  border-radius: 22px !important;
+}
+
+
+/* ---------- header ---------- */
+
+.island__header {
+  grid-template-columns: auto auto minmax(0, 1fr) auto !important;
+  gap: 10px !important;
+  padding: 2px 14px 0 !important;
+}
+
+.island__title {
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.2px;
+}
+
+.editor-dots {
+  width: auto !important;
+  height: 30px !important;
+  gap: 4px !important;
+  padding: 3px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.dot-button {
+  width: 26px !important;
+  height: 26px !important;
+  display: inline-grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.55) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.dot-button:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #ffffff !important;
+}
+
+.dot-button--active {
+  background: #ffffff !important;
+  color: #08090b !important;
+}
+
+.dot-button::before,
+.dot-button::after {
+  display: none !important;
+}
+
+.window-actions {
+  gap: 6px !important;
+}
+
+.island__header .icon-button {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  color: rgba(255, 255, 255, 0.66) !important;
+}
+
+.island__header .icon-button:hover {
+  background: rgba(255, 255, 255, 0.11) !important;
+  color: #ffffff !important;
+}
+
+/* ---------- content surfaces ---------- */
+
+.island__content {
+  padding: 4px 14px 14px !important;
+}
+
+.music-player {
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 6px 0 0 !important;
+}
+
+.music-control-button {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.86) !important;
+}
+
+.music-control-button--primary {
+  background: #ffffff !important;
+  border-color: transparent !important;
+  color: #08090b !important;
+}
+
+.music-icon-button {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.07) !important;
+}
+
+.music-player__artwork {
+  border-radius: 18px !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+.clipboard-item {
+  background: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 14px !important;
+}
+
+.clipboard-item:hover {
+  background: rgba(255, 255, 255, 0.075) !important;
+}
+
+/* ---------- todo notebook (paper -> dark card) ---------- */
+
+:root {
+  --color-ink: #e9edf2;
+  --color-ink-muted: rgba(233, 237, 242, 0.58);
+}
+
+.todo-notebook {
+  color: var(--todo-ink-color, #e9edf2) !important;
+  background: var(--todo-background-color, #0a0b0d) !important;
+  border-radius: 16px !important;
+  padding: 16px !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 12px 30px rgba(0, 0, 0, 0.45) !important;
+}
+
+.todo-notebook::before {
+  display: none !important;
+}
+
+.todo-notebook__topline {
+  color: rgba(233, 237, 242, 0.5) !important;
+}
+
+.todo-notebook__tab {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+}
+
+.todo-notebook__tab svg {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.todo-item,
+.todo-row {
+  border-radius: 12px;
+}
+
+.todo-item:hover,
+.todo-row:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.todo-form,
+.todo-notebook input,
+.todo-notebook textarea {
+  color: var(--color-ink) !important;
+}
+
+.todo-notebook input::placeholder,
+.todo-notebook textarea::placeholder {
+  color: rgba(233, 237, 242, 0.38) !important;
+}
+
+.todo-notebook__tab,
+.todo-notebook__tab * {
+  color: #ffffff !important;
+}
+
+.todo-form {
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+
+.todo-form input,
+.todo-form textarea {
+  background: transparent !important;
+  color: #f2f5f8 !important;
+}
+
+.todo-form button {
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
+.todo-empty {
+  color: rgba(255, 255, 255, 0.32) !important;
+}
+
+.todo-page-toggle {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.todo-page-toggle--active,
+.todo-page-toggle:hover {
+  background: #ffffff !important;
+  color: #08090b !important;
+}
+
+.todo-notebook__open-count {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.todo-spine-button {
+  background: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: none !important;
+}
+
+.todo-spine-button--active {
+  background: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Low battery warning chip in the collapsed island. */
+.island__battery-warning {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+  background: rgba(248, 113, 113, 0.14);
+  color: #fca5a5;
+  font-size: 10px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.island__battery-warning:hover {
+  background: rgba(248, 113, 113, 0.24);
+  color: #fecaca;
+}
+
+/* Music page: top-aligned so the page title is never clipped. */
+.music-player {
+  justify-content: flex-start !important;
+  gap: 0 !important;
+}
+
+/* ---------- overview quick actions ---------- */
+
+.home-quick {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 6px;
+}
+
+.home-quick__button {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.home-quick__button:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+}
+
+/* ---------- todo page: keep the spine clear of the content ---------- */
+
+.todo-notebook {
+  padding-left: 48px !important;
+}
+
+.todo-notebook__spine {
+  left: 16px !important;
+  top: 24px !important;
+  bottom: 24px !important;
+  width: 16px !important;
+}
+
+.todo-spine-button {
+  width: 15px !important;
+  height: 15px !important;
+}
+
+/* Green message light in the collapsed island. */
+.island__message-light {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-right: 2px;
+  border-radius: 999px;
+  background: #34d399;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.9), 0 0 2px rgba(52, 211, 153, 1);
+  animation: message-light-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes message-light-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.86);
+  }
+}
+
+/* Transient banner for a freshly arrived notification. */
+.island__toast-banner {
+  position: absolute;
+  left: 46px;
+  right: 96px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  pointer-events: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #d7ffe9;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: island-toast-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes island-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-50% + 6px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+}
+
+/* Hover lift for the collapsed island. */
+.island--collapsed:hover {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 16px 40px rgba(0, 0, 0, 0.55) !important;
+}
+
+.island--collapsed:hover .island__surface {
+  filter: brightness(1.05);
+}
+
+/* Persistent volume chip in the island's bottom-left corner. */
+.volume-chip {
+  position: fixed;
+  left: 10px;
+  bottom: 5px;
+  z-index: 41;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.6);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.volume-chip:hover,
+.volume-chip--dragging {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.volume-chip__track {
+  position: relative;
+  width: 34px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.volume-chip__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: #7fe3ff;
+  transition: width 90ms linear;
+}
+
+.island__toast-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.island__toast-banner .island__message-light {
+  width: 7px;
+  height: 7px;
+}
+
+/* Keep the volume card as compact as the Bluetooth card. */
+.home-card--volume {
+  padding: 10px 12px;
+}
+
+.home-card--volume .volume-card__row {
+  padding: 2px 0;
+}
+
+/* Collapsed island lyric: centred, same weight/size as the message banner. */
+.island__lyric {
+  flex: 1 1 auto;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* Collapsed lyric uses the same mint accent as the playing wave bars. */
+.island__lyric {
+  color: #c7ffdf !important;
+  text-shadow: 0 0 6px rgba(199, 255, 223, 0.35);
+}
+
+.island__lyric {
+  font-size: 13.5px !important;
+  line-height: 1.1;
+}
+
+.island__lyric {
+  font-size: 15px !important;
+}
+
+.island__lyric {
+  font-size: 12.5px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Slightly springy island resize: overshoots a touch before settling. */
+.island {
+  transition-timing-function: cubic-bezier(0.34, 1.42, 0.52, 1) !important;
+}
+
+.island__content {
+  animation: island-content-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes island-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Staggered card entrance so the workspace assembles instead of popping in. */
+.island__content .home-card {
+  animation: home-card-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.island__content .home-card:nth-child(2) { animation-delay: 20ms; }
+.island__content .home-card:nth-child(3) { animation-delay: 40ms; }
+.island__content .home-card:nth-child(4) { animation-delay: 60ms; }
+.island__content .home-card:nth-child(5) { animation-delay: 80ms; }
+.island__content .home-card:nth-child(6) { animation-delay: 100ms; }
+.island__content .home-card:nth-child(7) { animation-delay: 120ms; }
+
+@keyframes home-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* No local light spot: hovering just lifts the whole glass a touch. */
+.island--appearance-liquidGlass:hover {
+  filter: brightness(1.05);
+}
+
+.island--appearance-liquidGlass {
+  transition: filter 200ms ease;
+}
+
+/* Glass mode: lift text contrast so glyphs stay legible over blur. */
+.island--appearance-liquidGlass {
+  --color-text: #ffffff;
+  --color-text-strong: rgba(255, 255, 255, 0.98);
+  --color-text-muted: rgba(255, 255, 255, 0.9);
+  --color-page-text: #ffffff;
+}
+
+.island--appearance-liquidGlass,
+.island--appearance-liquidGlass .home-card__title,
+.island--appearance-liquidGlass .home-card__meta,
+.island--appearance-liquidGlass .music-player__track,
+.island--appearance-liquidGlass .music-player__artist,
+.island--appearance-liquidGlass .device-row__name,
+.island--appearance-liquidGlass .device-row__value {
+  color: var(--color-text) !important;
+}
+
+.island--appearance-liquidGlass * {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 0 1px rgba(0, 0, 0, 0.35);
+}

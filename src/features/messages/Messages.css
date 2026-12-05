@@ -1,0 +1,107 @@
+.message-overview__empty { padding: 9px 8px; color: rgba(241, 246, 250, .5); font-size: 12px; }
+.message-overview__item > button { display: flex; align-items: center; gap: var(--space-xl); padding: 12px 8px; }
+.message-overview__text { flex: 1; min-width: 0; }
+.message-overview__text strong { display: flex; flex: 1; align-items: center; gap: var(--space-sm); }
+.message-overview__title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.message-overview__text p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.message-overview__chevron { flex: 0 0 auto; color: rgba(241, 246, 250, .35); }
+.message-overview__connections { display: flex; flex-wrap: wrap; gap: var(--space-md); padding: 10px 8px; }
+.message-overview__connections .message-action { color: rgba(241, 246, 250, .65); }
+
+/* ---------- messages page ---------- */
+
+.messages-page {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  height: 100%;
+}
+
+.messages-page__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.messages-page__head h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.messages-page .qq-panel,
+.messages-page .mail-panel,
+.messages-page .wechat-panel {
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.messages-page {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.messages-page::-webkit-scrollbar {
+  width: 0;
+}
+
+.messages-page__latest {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 10.5px;
+}
+
+.messages-page__latest-app {
+  flex: 0 0 auto;
+  font-weight: 800;
+  color: #9be7ff;
+}
+
+.messages-page__latest-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: rgba(255, 255, 255, 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.messages-page__clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.messages-page__clear:hover:not(:disabled) {
+  color: #fecaca;
+  border-color: rgba(248, 113, 113, 0.35);
+  background: rgba(248, 113, 113, 0.12);
+}
+
+.messages-page__clear:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

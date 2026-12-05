@@ -1,0 +1,170 @@
+.device-empty {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.device-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.device-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name value"
+    "bar bar";
+  row-gap: 3px;
+  align-items: center;
+}
+
+.device-row__name {
+  grid-area: name;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.82);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.device-row__value {
+  grid-area: value;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+
+.device-battery {
+  grid-area: bar;
+  display: block;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.device-battery__bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #6ee7b7;
+  transition: width 400ms ease;
+}
+
+.device-battery__bar--mid {
+  background: #fbbf24;
+}
+
+.device-battery__bar--low {
+  background: #f87171;
+}
+
+/* iOS-style battery ring. */
+.device-ring {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.device-ring__inner {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #0a0b0d;
+}
+
+.device-ring--unknown {
+  opacity: 0.5;
+}
+
+.device-row__name {
+  display: none !important;
+}
+
+.device-ring {
+  width: 28px !important;
+  height: 28px !important;
+  position: relative;
+}
+
+.device-ring__inner {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+.device-ring__icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Show the device name again next to the ring. */
+.device-row__name {
+  display: inline !important;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Ring first, then the device name to its right. */
+.device-ring {
+  order: -1;
+}
+
+.device-row {
+  display: flex !important;
+  align-items: center;
+  gap: 7px;
+}
+
+.device-row__name {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.device-row__value {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.62);
+  cursor: default;
+}
+
+.device-row__value--manual {
+  cursor: pointer;
+  color: #9be7ff;
+  text-decoration: underline dotted;
+}
+
+.device-row__input {
+  width: 44px;
+  padding: 1px 4px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+}
