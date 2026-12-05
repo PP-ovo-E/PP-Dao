@@ -67,9 +67,8 @@ pub fn get_updater_proxy() -> Option<String> {
     Some(normalize_proxy(&server))
 }
 
-/// This build is a personal edition: the upstream updater plugin is not part of
-/// it, so the settings panel always hides the update action.
+/// The updater plugin is bundled, so the settings panel can show update actions.
 #[tauri::command]
 pub fn updater_configured() -> bool {
-    false
+    true
 }

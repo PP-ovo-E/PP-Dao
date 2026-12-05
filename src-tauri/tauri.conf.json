@@ -60,9 +60,17 @@
       "csp": null
     }
   },
-  "bundle": {
+  "plugins": {
+    "updater": {
+      "endpoints": [
+        "https://github.com/PP-ovo-E/PP-Dao/releases/latest/download/latest.json"
+      ],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDk4NTRCODI3ODMyMjBFNApSV1RrSURKNGdrdUZDWXYyU25QelQrb05QNlFDam8vRjFJQWN0SUlXL1N0Q2V6VzQ0QzdTNE80ZAo="
+    }
+  },  "bundle": {
     "active": true,
     "targets": ["nsis"],
+    "createUpdaterArtifacts": true,
     "windows": {
       "nsis": {
         "installerIcon": "icons/icon.ico",
